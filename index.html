@@ -2,1061 +2,982 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f7f4ed">
-<title>Nuestro Ahorrito 🍀</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-<style>
-:root{
---ink:#27352d;
---muted:#778078;
---green:#2f7651;
---green2:#e3f0e5;
---cream:#f7f4ed;
---paper:#fffefa;
---line:#e9e5da;
---gold:#e9b84d;
---shadow:0 12px 35px #26382b12;
-}
-
-*{box-sizing:border-box}
-
-body{
-margin:0;
-background:var(--cream);
-color:var(--ink);
-font-family:"DM Sans",sans-serif;
-}
-
-button,input{font:inherit}
-button{cursor:pointer}
-
-.wrap{
-max-width:1100px;
-margin:auto;
-padding:24px 18px 60px;
-}
-
-header{
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:14px;
-margin-bottom:25px;
-}
-
-.brand{
-display:flex;
-align-items:center;
-gap:11px;
-}
-
-.logo{
-width:45px;
-height:45px;
-border-radius:15px;
-background:#dcebdc;
-display:grid;
-place-items:center;
-font-size:25px;
-}
-
-h1,h2,h3,p{margin-top:0}
-
-h1{
-font:900 22px Nunito;
-margin:0;
-}
-
-.sub{
-font-size:12px;
-color:var(--muted);
-margin-top:2px;
-}
-
-.pill{
-background:white;
-border:1px solid var(--line);
-border-radius:99px;
-padding:9px 13px;
-color:var(--muted);
-font-size:12px;
-}
-
-.hero{
-background:linear-gradient(130deg,#244d37,#397b53);
-border-radius:26px;
-padding:26px;
-color:white;
-position:relative;
-overflow:hidden;
-box-shadow:var(--shadow);
-}
-
-.hero:after{
-content:"🍀";
-position:absolute;
-right:22px;
-top:-12px;
-font-size:110px;
-opacity:.12;
-transform:rotate(15deg);
-}
-
-.eyebrow{
-font-size:12px;
-letter-spacing:1.6px;
-text-transform:uppercase;
-color:#d3e8d5;
-font-weight:800;
-}
-
-.goal{
-font:900 clamp(34px,7vw,58px) Nunito;
-letter-spacing:-2px;
-margin:8px 0 2px;
-}
-
-.hero p{
-color:#e0eee2;
-margin:0;
-font-size:14px;
-}
-
-.progressline{
-height:12px;
-background:#ffffff30;
-border-radius:99px;
-margin:22px 0 9px;
-overflow:hidden;
-max-width:680px;
-}
-
-.progressfill{
-height:100%;
-background:#f5cf70;
-border-radius:99px;
-width:0;
-transition:width .35s;
-}
-
-.progressmeta{
-display:flex;
-justify-content:space-between;
-max-width:680px;
-font-size:12px;
-color:#e0eee2;
-}
-
-.stats{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:12px;
-margin:16px 0;
-}
-
-.stat{
-background:var(--paper);
-border:1px solid var(--line);
-border-radius:18px;
-padding:17px;
-box-shadow:0 5px 20px #26382b08;
-}
-
-.stat .label{
-font-size:12px;
-color:var(--muted);
-margin-bottom:8px;
-}
-
-.stat strong{
-font:800 clamp(17px,3vw,24px) Nunito;
-display:block;
-}
-
-.stat small{
-font-size:11px;
-color:var(--muted);
-}
-
-.sectionhead{
-display:flex;
-justify-content:space-between;
-align-items:end;
-gap:12px;
-margin:27px 0 13px;
-}
-
-.sectionhead h2{
-font:900 21px Nunito;
-margin:0;
-}
-
-.sectionhead p{
-font-size:12px;
-color:var(--muted);
-margin:3px 0 0;
-}
-
-.legend{
-display:flex;
-gap:12px;
-flex-wrap:wrap;
-font-size:11px;
-color:var(--muted);
-}
-
-.dot{
-display:inline-block;
-width:9px;
-height:9px;
-border-radius:50%;
-margin-right:5px;
-}
-
-.board{
-display:grid;
-grid-template-columns:repeat(8,minmax(0,1fr));
-gap:9px;
-}
-
-.tile{
-border:1px solid #e3dfd4;
-background:#fffefa;
-border-radius:13px;
-min-height:68px;
-padding:9px 4px;
-color:var(--ink);
-display:flex;
-flex-direction:column;
-align-items:center;
-justify-content:center;
-gap:4px;
-transition:.15s;
-box-shadow:0 2px 5px #26382b08;
-}
-
-.tile:hover{
-transform:translateY(-2px);
-border-color:#8eb89a;
-}
-
-.tile b{
-font:800 13px Nunito;
-}
-
-.tile small{
-font-size:9px;
-color:#9a9e97;
-}
-
-.tile.done{
-background:#e3f0e5;
-border-color:#b7d5bd;
-color:#275e3d;
-}
-
-.tile.done small{color:#397b53}
-
-.tile.done.p1{
-background:#e1edf9;
-border-color:#b8d2ee;
-color:#2c5b8a;
-}
-
-.tile.done.p2{
-background:#f8e8e6;
-border-color:#efc7c2;
-color:#99534c;
-}
-
-.panel{
-background:var(--paper);
-border:1px solid var(--line);
-border-radius:20px;
-padding:18px;
-margin-top:17px;
-}
-
-.people{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:12px;
-}
-
-.person{
-background:#faf8f2;
-border-radius:15px;
-padding:14px;
-}
-
-.person .name{
-font-weight:800;
-font-size:13px;
-}
-
-.person strong{
-display:block;
-font:800 21px Nunito;
-margin-top:5px;
-}
-
-.person small{
-font-size:11px;
-color:var(--muted);
-}
-
-.history{
-display:flex;
-flex-direction:column;
-gap:8px;
-}
-
-.entry{
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:12px;
-padding:10px 0;
-border-bottom:1px solid var(--line);
-}
-
-.entry:last-child{border:0}
-
-.entry b{font-size:12px}
-
-.entry small{
-display:block;
-color:var(--muted);
-font-size:10px;
-margin-top:3px;
-}
-
-.entry strong{
-font:800 14px Nunito;
-white-space:nowrap;
-}
-
-.btn{
-border:0;
-border-radius:12px;
-background:var(--green);
-color:white;
-padding:11px 15px;
-font-weight:800;
-font-size:12px;
-}
-
-.btn.secondary{
-background:#edf2eb;
-color:var(--green);
-}
-
-.btn.danger{
-background:#f8e8e6;
-color:#99534c;
-}
-
-.toolbar{
-display:flex;
-gap:8px;
-align-items:center;
-flex-wrap:wrap;
-}
-
-.overlay{
-position:fixed;
-inset:0;
-background:#18251dcc;
-display:none;
-align-items:center;
-justify-content:center;
-padding:18px;
-z-index:10;
-}
-
-.overlay.show{display:flex}
-
-.modal{
-background:var(--paper);
-border-radius:22px;
-padding:23px;
-width:min(100%,420px);
-box-shadow:0 25px 80px #0003;
-}
-
-.modal h3{
-font:900 22px Nunito;
-margin-bottom:5px;
-}
-
-.modal p{
-font-size:12px;
-color:var(--muted);
-}
-
-.choices{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:8px;
-}
-
-.choice{
-padding:12px;
-border:1px solid var(--line);
-border-radius:12px;
-background:white;
-color:var(--ink);
-font-weight:800;
-}
-
-.choice.active{
-border:2px solid var(--green);
-background:var(--green2);
-}
-
-.modalactions{
-display:flex;
-gap:8px;
-margin-top:18px;
-}
-
-.modalactions>*{flex:1}
-
-#auth{
-max-width:430px;
-margin:8vh auto;
-background:var(--paper);
-padding:28px;
-border-radius:24px;
-border:1px solid var(--line);
-box-shadow:var(--shadow);
-}
-
-#app{display:none}
-
-.hint{
-font-size:11px;
-color:var(--muted);
-line-height:1.5;
-}
-
-.notice{
-padding:12px;
-border-radius:12px;
-background:#fff5dc;
-color:#755b1f;
-font-size:12px;
-margin:12px 0;
-}
-
-footer{
-text-align:center;
-color:var(--muted);
-font-size:11px;
-margin-top:28px;
-}
-
-@media(max-width:700px){
-.wrap{padding:17px 12px 40px}
-.board{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
-.tile{min-height:63px}
-.stats{gap:7px}
-.stat{padding:12px}
-.stat .label{font-size:10px}
-.sectionhead{align-items:start;flex-direction:column}
-.hero{padding:22px}
-.pill{font-size:10px}
-}
-
-@media(min-width:701px) and (max-width:900px){
-.board{grid-template-columns:repeat(7,minmax(0,1fr))}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f7ef">
+  <title>Nuestro Ahorrito 🍀</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    :root {
+      --green: #477a54;
+      --green-dark: #315d3d;
+      --green-light: #e5efdf;
+      --cream: #f5f7ef;
+      --white: #ffffff;
+      --ink: #26372b;
+      --muted: #788579;
+      --line: #e4e9df;
+      --red: #b85b52;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+    }
+
+    button, input { font: inherit; }
+
+    button { cursor: pointer; }
+
+    .container {
+      width: min(1100px, 94%);
+      margin: 0 auto;
+      padding: 28px 0 50px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .clover {
+      font-size: 42px;
+      margin-bottom: 5px;
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--green-dark);
+      font-family: Georgia, serif;
+      font-size: clamp(28px, 5vw, 42px);
+    }
+
+    .subtitle {
+      color: var(--muted);
+      margin: 9px 0 0;
+      font-size: 14px;
+    }
+
+    .panel {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 18px rgba(40, 70, 40, .04);
+    }
+
+    .login {
+      max-width: 420px;
+      margin: 50px auto;
+      text-align: center;
+    }
+
+    .login input {
+      width: 100%;
+      padding: 13px;
+      margin: 7px 0;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      outline-color: var(--green);
+    }
+
+    .primary {
+      background: var(--green);
+      color: white;
+      border: 0;
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-weight: 650;
+    }
+
+    .primary:hover { background: var(--green-dark); }
+
+    .secondary {
+      background: var(--green-light);
+      color: var(--green-dark);
+      border: 0;
+      border-radius: 10px;
+      padding: 11px 15px;
+      font-weight: 600;
+    }
+
+    .danger {
+      background: #f9eae8;
+      color: var(--red);
+      border: 0;
+      border-radius: 10px;
+      padding: 11px 15px;
+      font-weight: 600;
+    }
+
+    .hidden { display: none !important; }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .topbar small { color: var(--muted); }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .stat {
+      background: #f8faf5;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 17px;
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+
+    .stat-value {
+      color: var(--green-dark);
+      font-size: clamp(18px, 3vw, 25px);
+      font-weight: 750;
+      overflow-wrap: anywhere;
+    }
+
+    .progress-track {
+      height: 13px;
+      background: #e9eee5;
+      border-radius: 20px;
+      overflow: hidden;
+      margin-top: 18px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, #79a878, #477a54);
+      border-radius: 20px;
+      transition: width .3s ease;
+    }
+
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    h2 {
+      font-family: Georgia, serif;
+      color: var(--green-dark);
+      font-size: 21px;
+      margin: 0 0 8px;
+    }
+
+    .section-description {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 0 0 18px;
+      line-height: 1.5;
+    }
+
+    .people {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .person {
+      border: 2px solid var(--line);
+      background: white;
+      border-radius: 13px;
+      padding: 14px;
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .person.active {
+      border-color: var(--green);
+      background: var(--green-light);
+      color: var(--green-dark);
+    }
+
+    .person small {
+      display: block;
+      margin-top: 5px;
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    .board {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .envelope {
+      min-width: 0;
+      aspect-ratio: 1 / 1.12;
+      border: 1px solid #dce6d6;
+      background: #f6f9f2;
+      border-radius: 9px;
+      color: var(--green-dark);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      padding: 3px;
+      transition: transform .15s, background .15s;
+    }
+
+    .envelope:not(:disabled):hover {
+      transform: translateY(-2px);
+      background: var(--green-light);
+    }
+
+    .envelope .number {
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    .envelope .amount {
+      font-size: clamp(9px, 1.2vw, 13px);
+      font-weight: 750;
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+
+    .envelope .symbol { font-size: 16px; }
+
+    .envelope.done {
+      background: #dcebd7;
+      border-color: #a9c7a1;
+      color: var(--green-dark);
+    }
+
+    .envelope.done .symbol { font-size: 14px; }
+
+    .board-legend {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-top: 15px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      background: #f8faf5;
+      font-size: 13px;
+    }
+
+    .history-item strong { color: var(--green-dark); }
+
+    .history-item small {
+      display: block;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 20px;
+      font-size: 13px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    #message {
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--red);
+      text-align: center;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      padding: 12px;
+    }
+
+    @media (max-width: 650px) {
+      .container { width: 94%; padding-top: 20px; }
+      .panel { padding: 16px; border-radius: 16px; }
+      .stats { grid-template-columns: 1fr 1fr; }
+      .stat:last-child { grid-column: span 2; }
+      .board { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; }
+      .envelope { aspect-ratio: 1 / 1; }
+      .envelope .amount { font-size: 12px; }
+      .people { gap: 8px; }
+    }
+  </style>
 </head>
 
 <body>
-<main class="wrap">
-
-<section id="auth">
-<div class="brand">
-<div class="logo">🍀</div>
-<div>
-<h1>Nuestro Ahorrito</h1>
-<div class="sub">Un sueño, dos personas, una meta.</div>
-</div>
-</div>
-
-<h2 style="font:900 25px Nunito;margin:28px 0 5px">
-¡Hola, equipo! 🌱
-</h2>
-
-<p class="hint">
-Inicien sesión para ver y actualizar el mismo tablero desde sus celulares.
-</p>
-
-<div style="margin:13px 0">
-<label>Correo electrónico</label>
-<input id="email" type="email" autocomplete="email"
-placeholder="correo@ejemplo.com"
-style="display:block;width:100%;padding:12px;border:1px solid #e9e5da;border-radius:11px;margin-top:6px">
-</div>
-
-<div style="margin:13px 0">
-<label>Contraseña</label>
-<input id="password" type="password" autocomplete="current-password"
-placeholder="Contraseña"
-style="display:block;width:100%;padding:12px;border:1px solid #e9e5da;border-radius:11px;margin-top:6px">
-</div>
-
-<div class="toolbar">
-<button class="btn" id="login">Iniciar sesión</button>
-<button class="btn secondary" id="signup">Crear cuenta</button>
-</div>
-
-<div id="authmsg" class="hint" style="margin-top:14px"></div>
-
-<div class="notice">
-Utilicen la cuenta compartida configurada en Supabase.
-</div>
-</section>
-
-<section id="app">
-
-<header>
-<div class="brand">
-<div class="logo">🍀</div>
-<div>
-<h1>Nuestro Ahorrito</h1>
-<div class="sub">Nuestro pequeño gran proyecto</div>
-</div>
-</div>
-
-<div class="toolbar">
-<span class="pill" id="syncstate">Conectando…</span>
-<button class="btn secondary" id="logout">Salir</button>
-</div>
-</header>
-
-<section class="hero">
-<div class="eyebrow">Nuestra meta juntos · 2027</div>
-<div class="goal" id="heroTotal">$0</div>
-<p>De $5.000.000 COP · Cada aporte nos acerca un poquito más.</p>
-
-<div class="progressline">
-<div class="progressfill" id="progressfill"></div>
-</div>
-
-<div class="progressmeta">
-<span id="percent">0% completado</span>
-<span id="remaining">$5.000.000 restantes</span>
-</div>
-</section>
-
-<section class="stats">
-<div class="stat">
-<div class="label">Ahorro conjunto</div>
-<strong id="saved">$0</strong>
-<small>Entre los dos</small>
-</div>
-
-<div class="stat">
-<div class="label">Sobres completados</div>
-<strong id="completed">0 / 100</strong>
-<small>Pequeños pasos</small>
-</div>
-
-<div class="stat">
-<div class="label">Ahorro mensual ideal</div>
-<strong>$416.667</strong>
-<small>Promedio entre ambos</small>
-</div>
-</section>
-
-<div class="sectionhead">
-<div>
-<h2>El tablero de los 100 sobres 🍀</h2>
-<p>Toca un sobre para registrar quién realizó el aporte.</p>
-</div>
-
-<div class="legend">
-<span><i class="dot" style="background:#8db79a"></i>Disponible</span>
-<span><i class="dot" style="background:#8bb5df"></i>Haider</span>
-<span><i class="dot" style="background:#e7aaa2"></i>Andrea</span>
-</div>
-</div>
-
-<div class="board" id="board"></div>
-
-<section class="panel">
-<div class="sectionhead" style="margin:0 0 13px">
-<div>
-<h2>Así vamos individualmente</h2>
-<p>El esfuerzo de cada uno también cuenta.</p>
-</div>
-</div>
-
-<div class="people">
-<div class="person">
-<div class="name">Haider</div>
-<strong id="person1total">$0</strong>
-<small>Su aporte acumulado</small>
-</div>
-
-<div class="person">
-<div class="name">Andrea</div>
-<strong id="person2total">$0</strong>
-<small>Su aporte acumulado</small>
-</div>
-</div>
-</section>
-
-<section class="panel">
-<div class="sectionhead" style="margin:0 0 8px">
-<div>
-<h2>Nuestros movimientos</h2>
-<p>Un registro de cada paso que damos.</p>
-</div>
-<button class="btn secondary" id="refresh">Actualizar</button>
-</div>
-
-<div class="history" id="history">
-<div class="hint">Todavía no hay aportes registrados.</div>
-</div>
-</section>
-
-<footer>
-Hecho con cariño para construir algo juntos. 🍀<br>
-Los cambios se sincronizan cuando hay conexión a internet.
-</footer>
-
-</section>
-</main>
-
-<div class="overlay" id="modal">
-<div class="modal">
-
-<h3 id="modaltitle">Completar sobre</h3>
-<p id="modaldesc">Selecciona quién realizó este aporte.</p>
-
-<div class="choices">
-<button class="choice active" data-person="1" id="choose1">
-Haider
-</button>
-<button class="choice" data-person="2" id="choose2">
-Andrea
-</button>
-</div>
-
-<div class="modalactions">
-<button class="btn secondary" id="cancel">Cancelar</button>
-<button class="btn" id="confirm">Registrar aporte</button>
-</div>
-
-<button class="btn danger" id="undo"
-style="display:none;width:100%;margin-top:9px">
-Deshacer este registro
-</button>
-
-<div class="hint" id="modalmsg" style="margin-top:10px"></div>
-
-</div>
-</div>
-
-<script>
-(() => {
-
-const SUPABASE_URL = "https://eqpfrgmdwlsvvafpwtxm.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_wyeiLh_sZt0H85B0Ti2WyA_Z3MEp4pE";
-
-const TARGET = 5000000;
-
-const PERSON_NAMES = {
-  1: "Haider",
-  2: "Andrea"
-};
-
-const $ = id => document.getElementById(id);
-
-let supabase = null;
-let rows = [];
-let selectedTile = null;
-let selectedPerson = 1;
-
-const money = n =>
-new Intl.NumberFormat("es-CO",{
-style:"currency",
-currency:"COP",
-maximumFractionDigits:0
-}).format(n);
-
-// Distribución de 100 sobres que suma exactamente $5.000.000.
-const amounts = Array.from({length:100},(_,i)=>{
-return [20000,30000,40000,50000,60000,70000,80000][i%7];
-});
-
-// Ajuste de los últimos sobres para alcanzar exactamente la meta.
-amounts[98] = 50000;
-amounts[99] = 50000;
-
-// Total de la distribución: se comprueba al iniciar.
-const totalBoard = amounts.reduce((a,b)=>a+b,0);
-
-function escapeHtml(s){
-return String(s).replace(/[&<>"']/g,c=>({
-"&":"&amp;",
-"<":"&lt;",
-">":"&gt;",
-'"':"&quot;",
-"'":"&#39;"
-}[c]));
-}
-
-function setSync(txt){
-$("syncstate").textContent = txt;
-}
-
-function drawBoard(){
-
-$("board").innerHTML = "";
-
-amounts.forEach((amount,i)=>{
-
-const row = rows.find(r=>r.tile_id===i+1);
-
-const btn = document.createElement("button");
-
-btn.className =
-"tile"+(row?` done p${row.person}`:"");
-
-btn.innerHTML = row
-? `<span class="check">✓</span>
-<b>${money(amount)}</b>
-<small>${PERSON_NAMES[row.person]}</small>`
-: `<b>${money(amount)}</b>
-<small>SOBRE ${String(i+1).padStart(2,"0")}</small>`;
-
-btn.addEventListener("click",()=>openModal(i+1));
-
-$("board").appendChild(btn);
-
-});
-
-}
-
-function render(){
-
-const saved = rows.reduce(
-(s,r)=>s+Number(r.amount),0
-);
-
-const p1 = rows
-.filter(r=>r.person===1)
-.reduce((s,r)=>s+Number(r.amount),0);
-
-const p2 = rows
-.filter(r=>r.person===2)
-.reduce((s,r)=>s+Number(r.amount),0);
-
-const pct = Math.min(100,saved/TARGET*100);
-
-$("heroTotal").textContent = money(saved);
-$("saved").textContent = money(saved);
-
-$("completed").textContent = `${rows.length} / 100`;
-
-$("progressfill").style.width = pct+"%";
-
-$("percent").textContent =
-pct.toFixed(1).replace(".",",")+"% completado";
-
-$("remaining").textContent =
-money(Math.max(0,TARGET-saved))+" restantes";
-
-$("person1total").textContent = money(p1);
-$("person2total").textContent = money(p2);
-
-drawBoard();
-
-const history = $("history");
-history.innerHTML = "";
-
-[...rows]
-.sort((a,b)=>new Date(b.created_at)-new Date(a.created_at))
-.slice(0,12)
-.forEach(r=>{
-
-const div = document.createElement("div");
-div.className = "entry";
-
-const date = new Date(r.created_at).toLocaleDateString(
-"es-CO",
-{day:"numeric",month:"short",year:"numeric"}
-);
-
-div.innerHTML = `
-<div>
-<b>Sobre #${r.tile_id} · ${PERSON_NAMES[r.person]}</b>
-<small>${date}</small>
-</div>
-<strong>${money(r.amount)}</strong>
-`;
-
-history.appendChild(div);
-
-});
-
-if(!rows.length){
-history.innerHTML =
-'<div class="hint">Todavía no hay aportes registrados. ¡El primer sobre los está esperando! 🍀</div>';
-}
-
-}
-
-async function loadRows(){
-
-setSync("Sincronizando…");
-
-const {data,error} = await supabase
-.from("contributions")
-.select("*")
-.order("created_at",{ascending:false});
-
-if(error){
-setSync("Error de sincronización");
-alert("No se pudieron cargar los aportes: "+error.message);
-return;
-}
-
-rows = data || [];
-
-render();
-
-setSync("✓ Sincronizado");
-
-}
-
-async function enterApp(){
-
-$("auth").style.display = "none";
-$("app").style.display = "block";
-
-await loadRows();
-
-supabase
-.channel("savings-live")
-.on(
-"postgres_changes",
-{
-event:"*",
-schema:"public",
-table:"contributions"
-},
-()=>loadRows()
-)
-.subscribe();
-
-}
-
-$("login").onclick = async()=>{
-
-const {error} = await supabase.auth.signInWithPassword({
-email:$("email").value,
-password:$("password").value
-});
-
-if(error){
-$("authmsg").textContent = error.message;
-return;
-}
-
-await enterApp();
-
-};
-
-$("signup").onclick = async()=>{
-
-const {data,error} = await supabase.auth.signUp({
-email:$("email").value,
-password:$("password").value
-});
-
-if(error){
-$("authmsg").textContent = error.message;
-return;
-}
-
-$("authmsg").textContent =
-data.session
-?"Cuenta creada."
-:"Revisa tu correo para confirmar la cuenta.";
-
-if(data.session) await enterApp();
-
-};
-
-$("logout").onclick = async()=>{
-
-await supabase.auth.signOut();
-
-$("app").style.display = "none";
-$("auth").style.display = "block";
-
-};
-
-$("refresh").onclick = loadRows;
-
-function openModal(id){
-
-selectedTile = id;
-
-selectedPerson = 1;
-
-const row = rows.find(r=>r.tile_id===id);
-
-$("modaltitle").textContent =
-`Sobre #${id} · ${money(amounts[id-1])}`;
-
-$("modaldesc").textContent = row
-? `Este sobre ya fue registrado por ${PERSON_NAMES[row.person]}.`
-: "¿Quién realizó este aporte?";
-
-$("choose1").classList.toggle(
-"active",
-!row || row.person===1
-);
-
-$("choose2").classList.toggle(
-"active",
-!!row && row.person===2
-);
-
-selectedPerson = row ? row.person : 1;
-
-$("confirm").style.display = row ? "none" : "block";
-$("undo").style.display = row ? "block" : "none";
-
-$("modalmsg").textContent = "";
-
-$("modal").classList.add("show");
-
-}
-
-document.querySelectorAll(".choice[data-person]").forEach(b=>{
-
-b.onclick = ()=>{
-
-selectedPerson = Number(b.dataset.person);
-
-$("choose1").classList.toggle(
-"active",
-selectedPerson===1
-);
-
-$("choose2").classList.toggle(
-"active",
-selectedPerson===2
-);
-
-};
-
-});
-
-$("cancel").onclick = () => {
-$("modal").classList.remove("show");
-};
-
-$("confirm").onclick = async()=>{
-
-$("confirm").disabled = true;
-$("modalmsg").textContent = "Guardando…";
-
-const {error} = await supabase
-.from("contributions")
-.insert({
-tile_id:selectedTile,
-amount:amounts[selectedTile-1],
-person:selectedPerson
-});
-
-$("confirm").disabled = false;
-
-if(error){
-
-$("modalmsg").textContent =
-error.code==="23505"
-?"Este sobre ya fue registrado desde el otro celular. Actualiza el tablero."
-:error.message;
-
-return;
-
-}
-
-$("modal").classList.remove("show");
-
-await loadRows();
-
-};
-
-$("undo").onclick = async()=>{
-
-const row = rows.find(r=>r.tile_id===selectedTile);
-
-if(!row) return;
-
-if(!confirm("¿Seguro que quieren deshacer este aporte?")) return;
-
-const {error} = await supabase
-.from("contributions")
-.delete()
-.eq("id",row.id);
-
-if(error){
-$("modalmsg").textContent = error.message;
-return;
-}
-
-$("modal").classList.remove("show");
-
-await loadRows();
-
-};
-
-// Inicialización de Supabase.
-if(
-window.supabase &&
-SUPABASE_URL.startsWith("https://") &&
-!SUPABASE_ANON_KEY.startsWith("TU_")
-){
-
-supabase = window.supabase.createClient(
-SUPABASE_URL,
-SUPABASE_ANON_KEY
-);
-
-supabase.auth.getSession().then(({data})=>{
-if(data.session) enterApp();
-});
-
-}else{
-
-$("authmsg").textContent =
-"Configura SUPABASE_URL y SUPABASE_ANON_KEY para activar la aplicación.";
-
-$("login").disabled = true;
-$("signup").disabled = true;
-
-}
-
-})();
-</script>
-
+  <div class="container">
+
+    <header>
+      <div class="clover">🍀</div>
+      <h1>Nuestro Ahorrito</h1>
+      <p class="subtitle">Un sueño, dos personas y una meta en común ❤️</p>
+    </header>
+
+    <!-- LOGIN -->
+    <section id="loginPanel" class="panel login">
+      <h2>¡Bienvenidos!</h2>
+      <p class="section-description">
+        Inicien sesión para continuar construyendo su ahorro juntos.
+      </p>
+
+      <form id="loginForm">
+        <input id="email" type="email" placeholder="Correo electrónico" required>
+        <input id="password" type="password" placeholder="Contraseña" required>
+        <button class="primary" type="submit" style="width:100%;margin-top:10px">
+          Iniciar sesión
+        </button>
+      </form>
+
+      <div id="message"></div>
+    </section>
+
+    <!-- APP -->
+    <main id="app" class="hidden">
+
+      <section class="panel">
+        <div class="topbar">
+          <div>
+            <strong>¡Vamos por ese sueño! 🍀</strong><br>
+            <small>Un pequeño aporte a la vez.</small>
+          </div>
+          <button id="logoutBtn" class="secondary">Cerrar sesión</button>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-label">Nuestro ahorro</div>
+            <div class="stat-value" id="saved">$0</div>
+          </div>
+
+          <div class="stat">
+            <div class="stat-label">Meta</div>
+            <div class="stat-value" id="targetValue">$0</div>
+          </div>
+
+          <div class="stat">
+            <div class="stat-label">Nos falta</div>
+            <div class="stat-value" id="remaining">$0</div>
+          </div>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <div class="progress-info">
+          <span id="percentage">0% completado</span>
+          <span id="completed">0 de 100 sobres</span>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Nuestro equipo ❤️</h2>
+        <p class="section-description">
+          Selecciona quién está realizando el aporte antes de marcar un sobre.
+        </p>
+
+        <div class="people">
+          <button class="person active" id="person1" data-person="1">
+            Haider
+            <small id="total1">$0 ahorrados</small>
+          </button>
+
+          <button class="person" id="person2" data-person="2">
+            Andrea
+            <small id="total2">$0 ahorrados</small>
+          </button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Los 100 sobres</h2>
+        <p class="section-description">
+          Cada sobre representa un aporte. Selecciona uno disponible para
+          registrarlo. Los sobres marcados ya forman parte de nuestro ahorro.
+        </p>
+
+        <div class="board" id="board"></div>
+
+        <div class="board-legend">
+          <span><i class="legend-dot" style="background:#f6f9f2"></i>Disponible</span>
+          <span><i class="legend-dot" style="background:#dcebd7"></i>Completado</span>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Nuestros aportes</h2>
+        <p class="section-description">
+          Cada aporte cuenta. Aquí pueden consultar los sobres que han completado.
+        </p>
+
+        <div id="history" class="history-list"></div>
+
+        <div class="actions">
+          <button id="undoBtn" class="danger">Deshacer último aporte</button>
+          <button id="refreshBtn" class="secondary">Actualizar información</button>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      Hecho con cariño para nosotros dos 🍀
+    </footer>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. CONFIGURACIÓN PRINCIPAL
+    // =========================================================
+
+    const SUPABASE_URL = "https://eqpfrgmdwlsvvafpwtxm.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_wyeiLh_sZt0H85B0Ti2WyA_Z3MEp4pE";
+
+    // CAMBIA SOLAMENTE ESTA VARIABLE PARA MODIFICAR LA META.
+    // Ejemplos:
+    // 5000000  = $5.000.000
+    // 10000000 = $10.000.000
+    // 3500000  = $3.500.000
+
+    const TARGET = 5000000;
+
+    const PERSON_NAMES = {
+      1: "Haider",
+      2: "Andrea"
+    };
+
+    const TOTAL_ENVELOPES = 100;
+
+    // =========================================================
+    // 2. GENERACIÓN AUTOMÁTICA DE LOS 100 SOBRES
+    // =========================================================
+
+    function generateEnvelopeAmounts(target) {
+      if (!Number.isSafeInteger(target) || target < 100) {
+        throw new Error("La meta debe ser un número entero válido.");
+      }
+
+      // Se utilizan múltiplos de $5.000 cuando es posible.
+      // Si la meta no es divisible por 5.000, se utiliza
+      // una unidad de $1 para conservar la suma exacta.
+
+      const unit = target >= 500000 && target % 5000 === 0
+        ? 5000
+        : 1;
+
+      const totalUnits = target / unit;
+
+      if (!Number.isInteger(totalUnits) ||
+          totalUnits < TOTAL_ENVELOPES) {
+        throw new Error(
+          "La meta es demasiado pequeña para distribuirla entre 100 sobres."
+        );
+      }
+
+      // Cada sobre recibe un peso diferente.
+      // La secuencia es determinista: no cambia al recargar la página.
+      const weights = Array.from(
+        { length: TOTAL_ENVELOPES },
+        (_, i) => 5 + ((i * 17 + i * i * 3) % 19)
+      );
+
+      const totalWeight = weights.reduce((a, b) => a + b, 0);
+
+      // Primero garantizamos una unidad para cada sobre.
+      const remainingUnits = totalUnits - TOTAL_ENVELOPES;
+
+      const exactShares = weights.map(
+        weight => remainingUnits * weight / totalWeight
+      );
+
+      const allocatedShares = exactShares.map(
+        share => Math.floor(share)
+      );
+
+      let allocatedTotal = allocatedShares.reduce(
+        (a, b) => a + b, 0
+      );
+
+      // Distribuimos las unidades restantes según los mayores decimales.
+      const remainders = exactShares
+        .map((share, index) => ({
+          index,
+          remainder: share - Math.floor(share)
+        }))
+        .sort((a, b) => b.remainder - a.remainder);
+
+      let i = 0;
+
+      while (allocatedTotal < remainingUnits) {
+        allocatedShares[remainders[i].index]++;
+        allocatedTotal++;
+        i++;
+      }
+
+      const amounts = allocatedShares.map(
+        share => (share + 1) * unit
+      );
+
+      // Verificación de integridad: los 100 sobres deben sumar la meta.
+      const total = amounts.reduce((a, b) => a + b, 0);
+
+      if (amounts.length !== TOTAL_ENVELOPES || total !== target) {
+        throw new Error("No fue posible generar correctamente los sobres.");
+      }
+
+      return amounts;
+    }
+
+    const ENVELOPE_AMOUNTS = generateEnvelopeAmounts(TARGET);
+
+    // =========================================================
+    // 3. INICIALIZACIÓN DE SUPABASE
+    // =========================================================
+
+    const supabaseClient = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
+
+    let contributions = [];
+    let selectedPerson = 1;
+    let realtimeChannel = null;
+    let loading = false;
+
+    const money = value =>
+      new Intl.NumberFormat("es-CO", {
+        style: "currency",
+        currency: "COP",
+        maximumFractionDigits: 0
+      }).format(value);
+
+    const dateFormat = value =>
+      new Date(value).toLocaleString("es-CO", {
+        dateStyle: "short",
+        timeStyle: "short"
+      });
+
+    const $ = id => document.getElementById(id);
+
+    // =========================================================
+    // 4. AUTENTICACIÓN
+    // =========================================================
+
+    async function checkSession() {
+      const { data, error } = await supabaseClient.auth.getSession();
+
+      if (error) {
+        showMessage(error.message);
+        return;
+      }
+
+      if (data.session) {
+        showApp();
+      } else {
+        showLogin();
+      }
+    }
+
+    function showLogin() {
+      $("loginPanel").classList.remove("hidden");
+      $("app").classList.add("hidden");
+      unsubscribeRealtime();
+    }
+
+    async function showApp() {
+      $("loginPanel").classList.add("hidden");
+      $("app").classList.remove("hidden");
+
+      await loadContributions();
+      subscribeRealtime();
+    }
+
+    $("loginForm").addEventListener("submit", async event => {
+      event.preventDefault();
+
+      showMessage("Iniciando sesión...");
+
+      const email = $("email").value.trim();
+      const password = $("password").value;
+
+      const { error } = await supabaseClient.auth.signInWithPassword({
+        email,
+        password
+      });
+
+      if (error) {
+        showMessage("No fue posible iniciar sesión: " + error.message);
+        return;
+      }
+
+      showMessage("");
+      await showApp();
+    });
+
+    $("logoutBtn").addEventListener("click", async () => {
+      await supabaseClient.auth.signOut();
+      contributions = [];
+      showLogin();
+    });
+
+    supabaseClient.auth.onAuthStateChange((event, session) => {
+      if (event === "SIGNED_OUT" || !session) {
+        showLogin();
+      }
+    });
+
+    function showMessage(message) {
+      $("message").textContent = message;
+    }
+
+    // =========================================================
+    // 5. CONSULTA DE APORTES
+    // =========================================================
+
+    async function loadContributions() {
+      if (loading) return;
+
+      loading = true;
+
+      const { data, error } = await supabaseClient
+        .from("contributions")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+      loading = false;
+
+      if (error) {
+        console.error(error);
+        alert("No fue posible cargar los aportes: " + error.message);
+        return;
+      }
+
+      contributions = data || [];
+      render();
+    }
+
+    // =========================================================
+    // 6. SINCRONIZACIÓN EN TIEMPO REAL
+    // =========================================================
+
+    function subscribeRealtime() {
+      if (realtimeChannel) return;
+
+      realtimeChannel = supabaseClient
+        .channel("contributions-changes")
+        .on(
+          "postgres_changes",
+          {
+            event: "*",
+            schema: "public",
+            table: "contributions"
+          },
+          () => {
+            loadContributions();
+          }
+        )
+        .subscribe();
+    }
+
+    function unsubscribeRealtime() {
+      if (!realtimeChannel) return;
+
+      supabaseClient.removeChannel(realtimeChannel);
+      realtimeChannel = null;
+    }
+
+    // =========================================================
+    // 7. SELECCIÓN DE PERSONA
+    // =========================================================
+
+    document.querySelectorAll(".person").forEach(button => {
+      button.addEventListener("click", () => {
+        selectedPerson = Number(button.dataset.person);
+
+        $("person1").classList.toggle(
+          "active", selectedPerson === 1
+        );
+
+        $("person2").classList.toggle(
+          "active", selectedPerson === 2
+        );
+      });
+    });
+
+    // =========================================================
+    // 8. REGISTRAR UN APORTE
+    // =========================================================
+
+    async function addContribution(tileId) {
+      const existing = contributions.find(
+        item => item.tile_id === tileId
+      );
+
+      if (existing) return;
+
+      const amount = ENVELOPE_AMOUNTS[tileId - 1];
+
+      const confirmed = confirm(
+        `${PERSON_NAMES[selectedPerson]} va a aportar ${money(amount)}.\n\n` +
+        `¿Desean marcar el sobre #${tileId} como completado?`
+      );
+
+      if (!confirmed) return;
+
+      const { error } = await supabaseClient
+        .from("contributions")
+        .insert({
+          tile_id: tileId,
+          amount: amount,
+          person: selectedPerson
+        });
+
+      if (error) {
+        console.error(error);
+        alert(
+          "No se pudo registrar el aporte. " +
+          "Es posible que otra persona haya marcado este sobre.\n\n" +
+          error.message
+        );
+        await loadContributions();
+        return;
+      }
+
+      await loadContributions();
+    }
+
+    // =========================================================
+    // 9. DESHACER EL ÚLTIMO APORTE
+    // =========================================================
+
+    async function undoLastContribution() {
+      if (contributions.length === 0) {
+        alert("Todavía no hay aportes registrados.");
+        return;
+      }
+
+      const last = contributions[0];
+
+      const confirmed = confirm(
+        `¿Desean eliminar el último aporte?\n\n` +
+        `${PERSON_NAMES[last.person]} · Sobre #${last.tile_id} · ` +
+        `${money(last.amount)}`
+      );
+
+      if (!confirmed) return;
+
+      const { error } = await supabaseClient
+        .from("contributions")
+        .delete()
+        .eq("id", last.id);
+
+      if (error) {
+        alert("No se pudo deshacer el aporte: " + error.message);
+        return;
+      }
+
+      await loadContributions();
+    }
+
+    $("undoBtn").addEventListener("click", undoLastContribution);
+    $("refreshBtn").addEventListener("click", loadContributions);
+
+    // =========================================================
+    // 10. DIBUJAR LOS SOBRES
+    // =========================================================
+
+    function drawBoard() {
+      const board = $("board");
+      board.innerHTML = "";
+
+      const completedTiles = new Map(
+        contributions.map(item => [item.tile_id, item])
+      );
+
+      for (let i = 0; i < TOTAL_ENVELOPES; i++) {
+        const tileId = i + 1;
+        const amount = ENVELOPE_AMOUNTS[i];
+        const contribution = completedTiles.get(tileId);
+
+        const button = document.createElement("button");
+
+        button.className = "envelope" +
+          (contribution ? " done" : "");
+
+        button.type = "button";
+        button.disabled = Boolean(contribution);
+
+        const number = document.createElement("span");
+        number.className = "number";
+        number.textContent = `#${tileId}`;
+
+        const symbol = document.createElement("span");
+        symbol.className = "symbol";
+        symbol.textContent = contribution ? "✓" : "✉";
+
+        const value = document.createElement("span");
+        value.className = "amount";
+        value.textContent = money(amount);
+
+        button.append(number, symbol, value);
+
+        if (contribution) {
+          button.title =
+            `Aportó ${PERSON_NAMES[contribution.person]}`;
+        } else {
+          button.title = "Seleccionar este sobre";
+          button.addEventListener("click", () => {
+            addContribution(tileId);
+          });
+        }
+
+        board.appendChild(button);
+      }
+    }
+
+    // =========================================================
+    // 11. ESTADÍSTICAS E HISTORIAL
+    // =========================================================
+
+    function render() {
+      const totalSaved = contributions.reduce(
+        (sum, item) => sum + Number(item.amount), 0
+      );
+
+      const total1 = contributions
+        .filter(item => item.person === 1)
+        .reduce((sum, item) => sum + Number(item.amount), 0);
+
+      const total2 = contributions
+        .filter(item => item.person === 2)
+        .reduce((sum, item) => sum + Number(item.amount), 0);
+
+      const remaining = Math.max(0, TARGET - totalSaved);
+
+      const percentage = Math.min(
+        100, (totalSaved / TARGET) * 100
+      );
+
+      $("saved").textContent = money(totalSaved);
+      $("targetValue").textContent = money(TARGET);
+      $("remaining").textContent = money(remaining);
+
+      $("total1").textContent = `${money(total1)} ahorrados`;
+      $("total2").textContent = `${money(total2)} ahorrados`;
+
+      $("progressBar").style.width = percentage + "%";
+      $("percentage").textContent =
+        `${percentage.toFixed(1)}% completado`;
+
+      $("completed").textContent =
+        `${contributions.length} de ${TOTAL_ENVELOPES} sobres`;
+
+      drawBoard();
+      drawHistory();
+    }
+
+    function drawHistory() {
+      const history = $("history");
+      history.innerHTML = "";
+
+      if (contributions.length === 0) {
+        history.innerHTML =
+          '<div class="empty">Todavía no hay aportes. ¡Este es el comienzo de algo bonito! 🍀</div>';
+        return;
+      }
+
+      contributions.forEach(item => {
+        const row = document.createElement("div");
+        row.className = "history-item";
+
+        const info = document.createElement("div");
+
+        const name = document.createElement("strong");
+        name.textContent = PERSON_NAMES[item.person] || "Integrante";
+
+        const details = document.createElement("small");
+        details.textContent =
+          `Sobre #${item.tile_id} · ${dateFormat(item.created_at)}`;
+
+        info.append(name, details);
+
+        const amount = document.createElement("strong");
+        amount.textContent = money(item.amount);
+
+        row.append(info, amount);
+        history.appendChild(row);
+      });
+    }
+
+    // =========================================================
+    // 12. INICIO
+    // =========================================================
+
+    if (
+      SUPABASE_URL.includes("PEGA_AQUI") ||
+      SUPABASE_KEY.includes("PEGA_AQUI")
+    ) {
+      showMessage(
+        "Primero configura SUPABASE_URL y SUPABASE_KEY en el código."
+      );
+    } else {
+      checkSession();
+    }
+
+  </script>
 </body>
 </html>
